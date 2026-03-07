@@ -1,0 +1,7 @@
+name: Product
+type: module
+description: Custom Chaange product module.
+package: Custom
+core_version_requirement: ^9 || ^10 || ^11
+dependencies:
+  - commerce:commerce_product

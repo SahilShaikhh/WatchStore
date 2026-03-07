@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Field template for the reference images (thumbnails).
+ * Prepend the main image as a thumbnail here for AJAX safety.
+ */
+#}
+<div{{ attributes.addClass('product-gallery__thumbnails-container') }}>
+  
+  {# 1. Prepend the Main Image of the CURRENT variation #}
+  {% set variation = element['#object'] %}
+  {% if variation and variation.hasField('field_image') and not variation.get('field_image').isEmpty %}
+    {% set main_file_uri = variation.get('field_image').entity.uri.value %}
+    {% set main_url = file_url(main_file_uri) %}
+    <div class="product-gallery__thumbnail-item active" data-large-img="{{ main_url }}">
+      <img src="{{ main_url }}" alt="{{ variation.get('field_image').alt }}" loading="lazy" />
+    </div>
+  {% endif %}
+
+  {# 2. Render the Reference Images #}
+  {% for item in items %}
+    {% set thumb_file_uri = item.content['#item'].entity.uri.value %}
+    {% set thumb_url = file_url(thumb_file_uri) %}
+    <div class="product-gallery__thumbnail-item" data-large-img="{{ thumb_url }}">
+      {{ item.content }}
+    </div>
+  {% endfor %}
+</div>

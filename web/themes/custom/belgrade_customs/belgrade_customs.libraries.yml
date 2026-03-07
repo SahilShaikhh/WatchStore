@@ -1,0 +1,10 @@
+global-styling:
+  css:
+    theme:
+      css/product-custom.css: {}
+  js:
+    js/product-gallery.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupal.once

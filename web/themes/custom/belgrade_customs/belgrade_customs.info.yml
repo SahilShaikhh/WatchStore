@@ -1,0 +1,7 @@
+name: Belgrade Customs
+type: theme
+base theme: belgrade
+core_version_requirement: ^10 || ^11
+description: Custom theme for Watch Store based on Belgrade.
+libraries:
+  - belgrade_customs/global-styling

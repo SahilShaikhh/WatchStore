@@ -1,0 +1,112 @@
+<?php
+
+/**
+ * @file
+ * Custom logic for product display page attributes.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\commerce_product\Entity\ProductVariationInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+
+/**
+ * Implements hook_field_widget_single_element_form_alter().
+ *
+ * Hides attributes from the variation selection widget if all variations have the same value.
+ * We use #type = 'hidden' to ensure the value is still submitted in $_POST (UserInput),
+ * which is required by ProductVariationAttributesWidget to match the variation via AJAX.
+ */
+function product_field_widget_single_element_form_alter(&$element, FormStateInterface $form_state, $context) {
+  $widget = $context['widget'];
+  if ($widget->getPluginId() === 'commerce_product_variation_attributes') {
+    $product = $form_state->get('product');
+    if (!$product instanceof ProductInterface) {
+      return;
+    }
+
+    /** @var \Drupal\commerce_product\ProductVariationStorageInterface $variation_storage */
+    $variation_storage = \Drupal::entityTypeManager()->getStorage('commerce_product_variation');
+    $variations = $variation_storage->loadEnabled($product);
+
+    if (count($variations) <= 1) {
+      return;
+    }
+
+    /** @var \Drupal\commerce_product\ProductAttributeFieldManagerInterface $attribute_field_manager */
+    $attribute_field_manager = \Drupal::service('commerce_product.attribute_field_manager');
+    $bundle = reset($variations)->bundle();
+    $field_definitions = $attribute_field_manager->getFieldDefinitions($bundle);
+
+    foreach ($field_definitions as $field_name => $field_definition) {
+      $values = [];
+      foreach ($variations as $variation) {
+        if ($variation->hasField($field_name) && !$variation->get($field_name)->isEmpty()) {
+          $values[] = $variation->get($field_name)->target_id;
+        }
+      }
+
+      $unique_values = array_filter(array_unique($values));
+
+      // If all variations have the same value for this attribute, hide the widget.
+      if (count($unique_values) <= 1) {
+        if (isset($element['attributes'][$field_name])) {
+          // If there is exactly one value, keep it as a hidden field so it's submitted.
+          if (count($unique_values) === 1) {
+             $element['attributes'][$field_name]['#type'] = 'hidden';
+             $element['attributes'][$field_name]['#value'] = reset($unique_values);
+          }
+          else {
+             // No variations have this attribute set.
+             $element['attributes'][$field_name]['#access'] = FALSE;
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_view_alter().
+ *
+ * Hides attributes from the variation display if all variations have the same value.
+ */
+function product_entity_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display) {
+  if ($entity instanceof ProductVariationInterface) {
+    $product = $entity->getProduct();
+    if (!$product) {
+      return;
+    }
+
+    /** @var \Drupal\commerce_product\ProductVariationStorageInterface $variation_storage */
+    $variation_storage = \Drupal::entityTypeManager()->getStorage('commerce_product_variation');
+    $variations = $variation_storage->loadEnabled($product);
+
+    if (count($variations) <= 1) {
+      return;
+    }
+
+    /** @var \Drupal\commerce_product\ProductAttributeFieldManagerInterface $attribute_field_manager */
+    $attribute_field_manager = \Drupal::service('commerce_product.attribute_field_manager');
+    $bundle = $entity->bundle();
+    $field_definitions = $attribute_field_manager->getFieldDefinitions($bundle);
+
+    foreach ($field_definitions as $field_name => $field_definition) {
+      $values = [];
+      foreach ($variations as $variation) {
+        if ($variation->hasField($field_name) && !$variation->get($field_name)->isEmpty()) {
+          $values[] = $variation->get($field_name)->target_id;
+        }
+      }
+
+      $unique_values = array_filter(array_unique($values));
+
+      if (count($unique_values) <= 1) {
+        if (isset($build[$field_name])) {
+          $build[$field_name]['#access'] = FALSE;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{#
+/**
+ * @file
+ * Custom product template for Belgrade Customs.
+ * Matches Helios layout.
+ */
+#}
+
+{%
+  set classes = [
+  'pb-4',
+  'mb-5',
+  'overflow-hidden'
+]
+%}
+
+<article{{ attributes.addClass(classes) }}>
+  <div class="row g-5">
+    {# LEFT COLUMN: Media (Gallery) #}
+    <div class="col-lg-7">
+      <div class="product-gallery">
+        <div class="product-gallery__main mb-4">
+          {# Main product image #}
+          {{ product.variation_field_image }}
+          
+          {# Fallback #}
+          {% if product.variation_field_image|render is empty %}
+            {{ product.variation_images }}
+            {{ product.images }}
+          {% endif %}
+        </div>
+        
+        <div class="product-gallery__thumbnails">
+          {# Reference Images (Includes prepended main image from its own field template) #}
+          {{ product.variation_field_reference_images }}
+        </div>
+      </div>
+    </div>
+
+    {# RIGHT COLUMN: Product Info #}
+    <div class="col-lg-5 product-details">
+      <div class="brand-eyebrow mb-1">
+        {{- product.field_brand -}}
+      </div>
+      
+      <h1 class="title mb-3">
+        {{- product.title -}}
+      </h1>
+      
+      <div class="price mb-4">
+        {{- product.variation_price -}}
+      </div>
+      
+      <div class="variation-attributes mb-4">
+        {{- product.variation_attributes -}}
+      </div>
+      
+      {# Actions (Add to Cart / Quantity selection) #}
+      <div class="product-actions mb-4">
+        {{ product.variations }}
+      </div>
+      
+      <hr class="my-4"/>
+      
+      {# Description and technical specifications #}
+      <div class="product-description mt-4">
+        {{- product|without(
+            'title',
+            'variations',
+            'variation_price',
+            'variation_attributes',
+            'field_brand',
+            'brand',
+            'variation_field_image',
+            'variation_field_reference_images',
+            'variation_images',
+            'images',
+            'product_categories',
+            'special_categories',
+            'variation_title',
+            'variation_field_brand',
+            'field_image',
+            'field_reference_images'
+        ) -}}
+      </div>
+    </div>
+  </div>
+</article>

@@ -16,10 +16,16 @@
     ],
     "require": {
         "composer/installers": "^2.0",
-        "drupal/core-composer-scaffold": "^10.0",
-        "drupal/core-project-message": "^10.0",
-        "drupal/core-recommended": "^10.0",
-        "drush/drush": "^11.4"
+        "drupal/admin_toolbar": "^3.6",
+        "drupal/belgrade": "^3.0",
+        "drupal/commerce": "^3.2",
+        "drupal/core-composer-scaffold": "^10.3",
+        "drupal/core-project-message": "^10.3",
+        "drupal/core-recommended": "^10.3",
+        "drupal/facets": "^3.0",
+        "drupal/inline_entity_form": "^3.0@RC",
+        "drupal/kart": "^1.0",
+        "drush/drush": "^12.4"
     },
     "conflict": {
         "drupal/drupal": "*"

@@ -1,0 +1,257 @@
+/* High-End Watch Store - Precision Responsive Layout */
+
+:root {
+  --primary-color: #000;
+  --text-color: #1a1a1a;
+  --border-color: #eee;
+  --bg-color: #fcfcfc;
+}
+
+/* Base Fixes for Layout Stability */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 1. GALLERY - Fixed Cropping & Screen Fit */
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.product-gallery__main {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.product-gallery__main-image-wrapper,
+.product-gallery__main-image,
+.product-gallery__main a {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.product-gallery__main img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important; 
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+.product-gallery__thumbnails {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.product-gallery__thumbnails-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0 !important;
+}
+
+.product-gallery__thumbnail-item {
+  width: 70px !important;
+  height: 70px !important;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background-color: #fff;
+  transition: all 0.2s;
+  flex: 0 0 70px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.product-gallery__thumbnail-item.active {
+  border-color: var(--primary-color);
+  border-width: 2px;
+}
+
+.product-gallery__thumbnail-item img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain;
+}
+
+/* 2. ATTRIBUTES - Tile Look */
+.attribute-widgets .form-radio,
+.attribute-widgets .form-check-input {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.attribute-widgets .form-check {
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.attribute-widgets .form-check-label {
+  display: block;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.2s;
+}
+
+.attribute-widgets .form-check-input:checked + .form-check-label {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #000 !important;
+}
+
+/* 3. SHOP VIEW / SIDEBAR FILTERS */
+
+.sidebar-first-region {
+  padding-right: 2rem;
+}
+
+/* Layered Nav / Filter Block Styling */
+#block-belgrade-customs-exposedformshoppage-1 {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+#block-belgrade-customs-exposedformshoppage-1 h2 {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+}
+
+#views-exposed-form-shop-page-1 .form-item {
+  margin-bottom: 20px;
+}
+
+#views-exposed-form-shop-page-1 label {
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+#views-exposed-form-shop-page-1 .form-control,
+#views-exposed-form-shop-page-1 .form-select {
+  border-radius: 0;
+  border: 1px solid #ddd;
+  padding: 10px;
+  height: auto;
+}
+
+#views-exposed-form-shop-page-1 .form-actions {
+  margin-top: 20px;
+}
+
+#views-exposed-form-shop-page-1 input[type="submit"] {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 4. MOBILE RESPONSIVENESS - DEEP FIXES */
+
+/* Prevent the negative margins of Bootstrap rows from pulling content off-screen */
+.row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (max-width: 1199px) {
+  /* Force vertical stacking */
+  #main-content .row {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .sidebar-first-region,
+  .content-region,
+  .sidebar-second-region {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    padding: 0 15px !important;
+    display: block !important;
+  }
+
+  /* Keep sidebar on top for mobile shop view */
+  .sidebar-first-region {
+    order: 1;
+    margin-bottom: 30px;
+    padding-right: 15px;
+  }
+  
+  .content-region {
+    order: 2;
+  }
+
+  .product-details {
+    padding-left: 0 !important;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  .product-gallery__main {
+    height: 320px;
+  }
+}
+
+@media (max-width: 575px) {
+  .product-gallery__main {
+    height: 280px;
+  }
+  
+  .product-gallery__thumbnail-item {
+    width: 60px !important;
+    height: 60px !important;
+    flex: 0 0 60px;
+  }
+  
+  .product-details .title,
+  .product-details .price {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* Prevent horizontal scroll entirely */
+html, body {
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
