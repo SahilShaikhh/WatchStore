@@ -1,0 +1,20 @@
+uuid: 0a514739-1b45-4215-a369-172b58cb0111
+langcode: en
+status: true
+dependencies:
+  theme:
+    - kart
+_core:
+  default_config_hash: 8ZF0x9jM4poipRW4RLq3_YTmJdJSC_cNgS6KY4ETmv8
+id: kart_page_title
+theme: kart
+region: page_header
+weight: -11
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

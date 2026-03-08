@@ -1,0 +1,28 @@
+uuid: 577dac00-4440-4e75-921d-527376232329
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - system
+    - views
+  theme:
+    - belgrade
+id: belgrade_exposedformshoppage_2
+theme: belgrade
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_2'
+settings:
+  id: 'views_exposed_filter_block:shop-page_2'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /shop/men

@@ -1,0 +1,7 @@
+uuid: 2326b918-f379-47ad-8252-6995ec2bf359
+langcode: en
+status: true
+dependencies: {  }
+id: color
+label: Color
+elementType: radios

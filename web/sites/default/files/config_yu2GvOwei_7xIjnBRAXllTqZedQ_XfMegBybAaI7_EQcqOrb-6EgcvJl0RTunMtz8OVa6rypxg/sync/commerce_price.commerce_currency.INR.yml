@@ -1,0 +1,9 @@
+uuid: 12fb6a41-42bb-4fe3-aaa3-9f0d0b7bbc3d
+langcode: en
+status: true
+dependencies: {  }
+currencyCode: INR
+name: 'Indian Rupee'
+numericCode: '356'
+symbol: ₹
+fractionDigits: 2

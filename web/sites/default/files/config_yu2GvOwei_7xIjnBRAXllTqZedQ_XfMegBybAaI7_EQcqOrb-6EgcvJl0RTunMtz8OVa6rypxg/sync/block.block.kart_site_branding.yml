@@ -1,0 +1,25 @@
+uuid: 78128e67-a184-492b-8af3-c5c670346daa
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - kart
+_core:
+  default_config_hash: 7k-gScj6PtYDm9PeI6oKk01F5keBnq1xoh2xS5OvaaI
+id: kart_site_branding
+theme: kart
+region: site_branding
+weight: -7
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: false
+  use_site_slogan: false
+visibility: {  }

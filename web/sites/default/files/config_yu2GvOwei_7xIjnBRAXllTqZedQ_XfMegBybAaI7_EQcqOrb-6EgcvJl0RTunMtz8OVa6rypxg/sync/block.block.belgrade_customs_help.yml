@@ -1,0 +1,22 @@
+uuid: 649eb062-f2aa-4238-891b-2a0bd5e35595
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - belgrade_customs
+_core:
+  default_config_hash: gKtOcSQTQki2pujw1HB5crJu7WlQmuPbl9cMqPDeWtA
+id: belgrade_customs_help
+theme: belgrade_customs
+region: content
+weight: -8
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

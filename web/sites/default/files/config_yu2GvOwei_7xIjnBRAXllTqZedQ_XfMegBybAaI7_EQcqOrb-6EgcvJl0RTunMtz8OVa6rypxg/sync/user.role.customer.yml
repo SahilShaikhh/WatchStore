@@ -1,0 +1,9 @@
+uuid: 3fa557a9-df8f-4c59-83e2-42c22746e751
+langcode: en
+status: true
+dependencies: {  }
+id: customer
+label: Customer
+weight: 4
+is_admin: null
+permissions: {  }

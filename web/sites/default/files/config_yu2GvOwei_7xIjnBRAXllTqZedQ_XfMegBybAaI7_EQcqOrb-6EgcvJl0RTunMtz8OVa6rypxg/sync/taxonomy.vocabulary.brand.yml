@@ -1,0 +1,9 @@
+uuid: 0fcb3c8b-23ef-4cdd-808b-eb9e67356b1e
+langcode: en
+status: true
+dependencies: {  }
+name: Brand
+vid: brand
+description: null
+weight: 0
+new_revision: false

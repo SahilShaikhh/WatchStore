@@ -1,0 +1,9 @@
+uuid: 623fd3c8-8bd3-4422-920a-83b13349d736
+langcode: en
+status: true
+dependencies: {  }
+name: 'Strap Material'
+vid: strap_material
+description: null
+weight: 0
+new_revision: false

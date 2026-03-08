@@ -1,0 +1,24 @@
+uuid: 9176c823-e8a5-4476-b98c-99f5cea94628
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.watch
+    - field.storage.commerce_product.field_case_shape
+    - taxonomy.vocabulary.case_shape
+id: commerce_product.watch.field_case_shape
+field_name: field_case_shape
+entity_type: commerce_product
+bundle: watch
+label: 'Case Shape'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      case_shape: case_shape
+field_type: entity_reference

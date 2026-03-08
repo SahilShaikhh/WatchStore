@@ -1,0 +1,23 @@
+uuid: 571e00c4-ce12-496f-8f6e-a627fb36d174
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.watch
+    - field.storage.commerce_product_variation.field_case_thickness
+id: commerce_product_variation.watch.field_case_thickness
+field_name: field_case_thickness
+entity_type: commerce_product_variation
+bundle: watch
+label: 'Case Thickness'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: mm
+field_type: decimal

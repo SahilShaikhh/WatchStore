@@ -1,0 +1,121 @@
+uuid: 5cde855a-72e0-4614-be01-e67c797481a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_brand_image
+    - image.style.medium
+    - taxonomy.vocabulary.brand
+  module:
+    - image
+    - taxonomy
+    - user
+id: brands_list
+label: 'Brands List'
+module: views
+description: 'Lists all brands with their images.'
+tag: custom
+base_table: taxonomy_term_field_data
+base_field: tid
+display:
+  default:
+    id: default
+    display_title: Master
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Brands
+      fields:
+        tid:
+          id: tid
+          table: taxonomy_term_field_data
+          field: tid
+          plugin_id: field
+          exclude: true
+        field_brand_image:
+          id: field_brand_image
+          table: taxonomy_term__field_brand_image
+          field: field_brand_image
+          plugin_id: field
+          label: ''
+          alter:
+            make_link: true
+            path: '/brands/{{ tid }}'
+          type: image
+          settings:
+            image_link: ''
+            image_style: medium
+        name:
+          id: name
+          table: taxonomy_term_field_data
+          field: name
+          plugin_id: field
+          label: ''
+          type: string
+          settings:
+            link_to_entity: false
+      pager:
+        type: none
+        options:
+          offset: 0
+      exposed_form:
+        type: basic
+        options: {  }
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      filters:
+        status:
+          id: status
+          table: taxonomy_term_field_data
+          field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        vid:
+          id: vid
+          table: taxonomy_term_field_data
+          field: vid
+          plugin_id: bundle
+          value:
+            brand: brand
+          group: 1
+      style:
+        type: grid
+        options:
+          columns: 4
+          alignment: horizontal
+      row:
+        type: fields
+      query:
+        type: views_query
+        options: {  }
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - user.permissions
+      tags:
+        - 'config:field.storage.taxonomy_term.field_brand_image'
+  page_1:
+    id: page_1
+    display_title: Page
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: brands
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - user.permissions
+      tags:
+        - 'config:field.storage.taxonomy_term.field_brand_image'

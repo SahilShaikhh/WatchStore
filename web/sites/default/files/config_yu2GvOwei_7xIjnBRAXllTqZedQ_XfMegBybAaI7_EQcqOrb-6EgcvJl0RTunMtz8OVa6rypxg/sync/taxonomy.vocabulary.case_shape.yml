@@ -1,0 +1,9 @@
+uuid: d46ae381-c9d4-44d2-8b2b-68599fd7e95f
+langcode: en
+status: true
+dependencies: {  }
+name: 'Case Shape'
+vid: case_shape
+description: null
+weight: 0
+new_revision: false

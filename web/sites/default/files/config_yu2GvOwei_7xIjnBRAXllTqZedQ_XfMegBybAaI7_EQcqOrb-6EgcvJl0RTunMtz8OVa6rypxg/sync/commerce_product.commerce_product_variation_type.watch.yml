@@ -1,0 +1,10 @@
+uuid: 4e3535c0-e80b-48b8-aebf-fdeb4300df09
+langcode: en
+status: true
+dependencies: {  }
+id: watch
+label: 'Watch Variation'
+traits: {  }
+locked: false
+orderItemType: default
+generateTitle: false

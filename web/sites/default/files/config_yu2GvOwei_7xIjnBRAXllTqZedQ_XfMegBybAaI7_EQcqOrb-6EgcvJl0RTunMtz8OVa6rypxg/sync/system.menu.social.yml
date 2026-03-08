@@ -1,0 +1,10 @@
+uuid: abf68287-8214-4123-90bb-38b1833efa99
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 92SGWu3OQwu92mZEUg6qQa0rBreAGpNrEUoVl5bMSzc
+id: social
+label: Social
+description: ''
+locked: false

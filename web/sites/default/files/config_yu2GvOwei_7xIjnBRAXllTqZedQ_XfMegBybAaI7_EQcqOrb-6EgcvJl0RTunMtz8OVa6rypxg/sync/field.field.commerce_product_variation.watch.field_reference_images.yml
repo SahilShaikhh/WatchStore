@@ -1,0 +1,38 @@
+uuid: 5a4dbbd3-5a6d-413b-9c08-fab4a3df31b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.watch
+    - field.storage.commerce_product_variation.field_reference_images
+  module:
+    - image
+id: commerce_product_variation.watch.field_reference_images
+field_name: field_reference_images
+entity_type: commerce_product_variation
+bundle: watch
+label: 'Reference Images'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: false
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

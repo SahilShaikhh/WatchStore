@@ -1,0 +1,27 @@
+uuid: 9afc57a3-4bdd-4b87-bb6d-de9e38c94286
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - kart
+_core:
+  default_config_hash: toXYgPwgS_fPoO1quWVh_qVGISUdlgJlxKm10e91CPg
+id: kart_main_menu
+theme: kart
+region: primary_menu
+weight: 0
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 5
+  expand_all_items: true
+visibility: {  }

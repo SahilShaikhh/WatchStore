@@ -1,0 +1,38 @@
+uuid: fe3af965-f8bc-48d5-a055-b5d03863d359
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.watch
+    - core.entity_view_mode.commerce_product.listing_page
+    - field.field.commerce_product.watch.body
+    - field.field.commerce_product.watch.field_brand
+    - field.field.commerce_product.watch.field_case_shape
+    - field.field.commerce_product.watch.field_discount
+    - field.field.commerce_product.watch.field_gender
+    - field.field.commerce_product.watch.field_movement
+    - field.field.commerce_product.watch.field_strap_material
+    - field.field.commerce_product.watch.field_warranty
+    - field.field.commerce_product.watch.field_watch_category
+    - field.field.commerce_product.watch.field_water_resistance
+id: commerce_product.watch.listing_page
+targetEntityType: commerce_product
+bundle: watch
+mode: listing_page
+content: {  }
+hidden:
+  body: true
+  created: true
+  field_brand: true
+  field_case_shape: true
+  field_discount: true
+  field_gender: true
+  field_movement: true
+  field_strap_material: true
+  field_warranty: true
+  field_watch_category: true
+  field_water_resistance: true
+  stores: true
+  title: true
+  uid: true
+  variations: true

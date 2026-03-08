@@ -1,0 +1,24 @@
+uuid: 15a15d13-3b46-4b26-a89c-7b857500c958
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.watch
+    - field.storage.commerce_product.body
+  module:
+    - text
+id: commerce_product.watch.body
+field_name: body
+entity_type: commerce_product
+bundle: watch
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: null
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

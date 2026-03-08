@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: VDJxTZtQR21qB4lvOq8zszJZLvLKrSPQpdn2E3T71Ww
+langcode: en
+uuid: 30c2d5d0-ae34-4490-bb7b-2a8a9abff7ee
+name: 'Watch Store'
+mail: sahilchampp@gmail.com
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /shop
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en

@@ -1,0 +1,28 @@
+uuid: 1c2356c8-2022-411b-90c6-af00ed5d83b1
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - system
+    - views
+  theme:
+    - olivero
+id: olivero_exposedformshoppage_2
+theme: olivero
+region: sidebar
+weight: 0
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_2'
+settings:
+  id: 'views_exposed_filter_block:shop-page_2'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /shop/men

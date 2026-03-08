@@ -1,0 +1,28 @@
+uuid: 348a1ecc-9e95-494f-8ffd-9d645cdbe3d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - system
+    - views
+  theme:
+    - kart
+id: kart_exposedformshoppage_3
+theme: kart
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_3'
+settings:
+  id: 'views_exposed_filter_block:shop-page_3'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /shop/women

@@ -1,0 +1,28 @@
+uuid: ee8bb76d-243e-44d4-9165-813e664d7a6b
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - system
+    - views
+  theme:
+    - belgrade
+id: belgrade_exposedformshoppage_3
+theme: belgrade
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_3'
+settings:
+  id: 'views_exposed_filter_block:shop-page_3'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /shop/women

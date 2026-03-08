@@ -1,0 +1,13 @@
+uuid: b2bcd6ab-7430-48d6-9d5f-f963b969acf6
+langcode: en
+status: true
+dependencies: {  }
+id: watch
+label: Watch
+traits: {  }
+locked: false
+description: ''
+variationTypes:
+  - watch
+multipleVariations: true
+injectVariationFields: true

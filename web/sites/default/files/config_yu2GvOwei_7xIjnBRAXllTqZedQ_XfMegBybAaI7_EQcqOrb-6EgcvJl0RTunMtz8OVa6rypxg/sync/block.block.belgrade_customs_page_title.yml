@@ -1,0 +1,27 @@
+uuid: ca3c4595-73d7-4095-83d0-56991388e0a8
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - belgrade_customs
+_core:
+  default_config_hash: 4sQo3UuHbrbLZzZUf13YP_N6Fij0jcdoy89cFXkpJCU
+id: belgrade_customs_page_title
+theme: belgrade_customs
+region: content
+weight: -10
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: "<front>\r\n/product/*\r\n/products*\r\n"

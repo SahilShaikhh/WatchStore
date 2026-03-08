@@ -1,0 +1,25 @@
+uuid: 5f8101b3-5e6e-4409-9d7e-3e68fa1c369f
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - belgrade_customs
+_core:
+  default_config_hash: z46aFj7i7rALpdO3PRsi7pJCmgKxL0CUpq53JzXj9qs
+id: belgrade_customs_branding
+theme: belgrade_customs
+region: header
+weight: -9
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: false
+  use_site_slogan: false
+visibility: {  }

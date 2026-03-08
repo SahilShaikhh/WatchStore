@@ -1,0 +1,22 @@
+uuid: 1c291294-4bd6-46f4-babc-adb7e79dfddd
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - kart
+_core:
+  default_config_hash: vK88Ik0dx1ZlqJUSOrj8c_VBXp6zs3ziIy9D62S0LCA
+id: kart_powered
+theme: kart
+region: hidden_blocks
+weight: -12
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

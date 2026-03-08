@@ -1,0 +1,19 @@
+uuid: 33b9ed1d-1da7-4c0a-8d58-bcb77ec1a56d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.watch
+    - field.storage.commerce_product.field_warranty
+id: commerce_product.watch.field_warranty
+field_name: field_warranty
+entity_type: commerce_product
+bundle: watch
+label: Warranty
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,28 @@
+uuid: 38cfbe12-0523-4c13-87fb-ba0d513ff393
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - system
+    - views
+  theme:
+    - olivero
+id: olivero_exposedformshoppage_3
+theme: olivero
+region: sidebar
+weight: 0
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_3'
+settings:
+  id: 'views_exposed_filter_block:shop-page_3'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /shop/women

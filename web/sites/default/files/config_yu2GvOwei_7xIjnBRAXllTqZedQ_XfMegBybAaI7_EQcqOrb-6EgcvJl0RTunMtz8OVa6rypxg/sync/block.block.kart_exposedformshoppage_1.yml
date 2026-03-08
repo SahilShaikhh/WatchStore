@@ -1,0 +1,28 @@
+uuid: d73646ac-5d1e-44f3-9e4e-8c9d23e5a4b0
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.shop
+  module:
+    - system
+    - views
+  theme:
+    - kart
+id: kart_exposedformshoppage_1
+theme: kart
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'views_exposed_filter_block:shop-page_1'
+settings:
+  id: 'views_exposed_filter_block:shop-page_1'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /shop

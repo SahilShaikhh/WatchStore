@@ -1,0 +1,19 @@
+uuid: 67a238b3-75c0-4dc9-a61c-774a80b83f9e
+langcode: en
+status: true
+dependencies: {  }
+id: payment
+label: Payment
+weight: null
+plugin: manual
+configuration:
+  display_label: Manual
+  mode: n/a
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  instructions:
+    value: ''
+    format: plain_text
+conditions: {  }
+conditionOperator: AND

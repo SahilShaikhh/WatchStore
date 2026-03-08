@@ -1,0 +1,27 @@
+uuid: 6b6bb925-34c0-42b4-841b-2e4c5a82d827
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.social
+  module:
+    - system
+  theme:
+    - belgrade_customs
+_core:
+  default_config_hash: Dr78JU06qEPwMRS9CDsTk011MO9E7Dv6zPVNyM1rDNM
+id: belgrade_customs_social_navigation
+theme: belgrade_customs
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'system_menu_block:social'
+settings:
+  id: 'system_menu_block:social'
+  label: Social
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

@@ -1,0 +1,23 @@
+uuid: 951e63d4-49a0-43d7-81de-26e142665791
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - kart
+_core:
+  default_config_hash: BnFs8x--6Pa9dm-X-VDXPQFjC21l_DD7gRjSzf17xLs
+id: kart_search_form_narrow
+theme: kart
+region: hidden_blocks
+weight: -14
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (narrow)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }

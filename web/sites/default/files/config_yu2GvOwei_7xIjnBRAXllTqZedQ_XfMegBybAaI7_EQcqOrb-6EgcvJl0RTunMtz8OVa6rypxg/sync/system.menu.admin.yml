@@ -1,0 +1,10 @@
+uuid: e97c35d8-26e1-4460-9d7b-cdf97288ce54
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sapEi2YDGoI9yQIT_WgIV2vUdQ6DScH0V3fAyTadAL0
+id: admin
+label: Administration
+description: 'Administrative task links'
+locked: true

@@ -1,0 +1,123 @@
+uuid: 3813260f-7009-4e18-b7cb-a1ed12249bc7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.watch
+    - field.field.commerce_product.watch.body
+    - field.field.commerce_product.watch.field_brand
+    - field.field.commerce_product.watch.field_case_shape
+    - field.field.commerce_product.watch.field_discount
+    - field.field.commerce_product.watch.field_gender
+    - field.field.commerce_product.watch.field_movement
+    - field.field.commerce_product.watch.field_strap_material
+    - field.field.commerce_product.watch.field_warranty
+    - field.field.commerce_product.watch.field_watch_category
+    - field.field.commerce_product.watch.field_water_resistance
+  module:
+    - commerce_product
+    - options
+    - text
+id: commerce_product.watch.default
+targetEntityType: commerce_product
+bundle: watch
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_brand:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_case_shape:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_discount:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_gender:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_movement:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_strap_material:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_warranty:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_watch_category:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_water_resistance:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  variations:
+    type: commerce_add_to_cart
+    label: above
+    settings:
+      combine: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  created: true
+  stores: true
+  uid: true

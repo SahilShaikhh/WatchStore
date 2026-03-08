@@ -1,0 +1,22 @@
+uuid: cfe29c0b-55af-46c8-840e-c7b93a946aa3
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - kart
+_core:
+  default_config_hash: n8E6mVfIorSDGn8ezlEyuheiYCe3fRhsHO1YEHbUkUk
+id: kart_help
+theme: kart
+region: highlighted
+weight: -14
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

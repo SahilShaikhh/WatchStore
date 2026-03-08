@@ -1,0 +1,29 @@
+uuid: 5f7854d4-69dc-4ef6-b7b1-587c424a14e3
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - belgrade_customs
+_core:
+  default_config_hash: V0WE4EkhuxlV5ZBboHHlsoNhdn33pNBjTFfTTpBmG6c
+id: belgrade_customs_local_tasks
+theme: belgrade_customs
+region: content
+weight: -9
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: "/user/*\r\n"

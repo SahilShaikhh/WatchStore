@@ -1,0 +1,7 @@
+uuid: c241fc3d-f1ee-46dd-b11f-d8d9e33ed6a9
+langcode: en
+status: true
+dependencies: {  }
+id: gender
+label: Gender
+elementType: radios

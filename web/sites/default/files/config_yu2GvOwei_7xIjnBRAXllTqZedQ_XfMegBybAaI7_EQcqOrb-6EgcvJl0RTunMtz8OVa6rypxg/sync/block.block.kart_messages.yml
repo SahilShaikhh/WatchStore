@@ -1,0 +1,22 @@
+uuid: 75d959bf-a703-4f15-b30d-9d770a35b004
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - kart
+_core:
+  default_config_hash: Slek_yN3t0frsKrPghQ2uRCm12HACXzypVklGkDKBaw
+id: kart_messages
+theme: kart
+region: highlighted
+weight: -15
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,14 @@
+uuid: b91d9cbc-b385-4d20-a9bf-fc664d14bbd1
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.customer
+  module:
+    - user
+id: user_add_role_action.customer
+label: 'Add the Customer role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: customer

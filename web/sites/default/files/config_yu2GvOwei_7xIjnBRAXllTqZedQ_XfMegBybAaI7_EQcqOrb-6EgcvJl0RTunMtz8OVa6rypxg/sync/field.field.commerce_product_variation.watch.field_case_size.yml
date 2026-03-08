@@ -1,0 +1,23 @@
+uuid: fabec7b8-7f8b-4978-80ee-021fa3371cc7
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.watch
+    - field.storage.commerce_product_variation.field_case_size
+id: commerce_product_variation.watch.field_case_size
+field_name: field_case_size
+entity_type: commerce_product_variation
+bundle: watch
+label: 'Case Size'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: MM
+field_type: decimal

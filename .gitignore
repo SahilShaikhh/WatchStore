@@ -11,7 +11,10 @@
 /web/sites/*/settings.local.php
 
 # Ignore Drupal's file directory
-/web/sites/*/files/
+/web/sites/*/files/*
+!/web/sites/*/files/config_*
+/web/sites/*/files/config_*/sync/*
+!/web/sites/*/files/config_*/sync/*.yml
 
 # Ignore SimpleTest multi-site environment.
 /web/sites/simpletest

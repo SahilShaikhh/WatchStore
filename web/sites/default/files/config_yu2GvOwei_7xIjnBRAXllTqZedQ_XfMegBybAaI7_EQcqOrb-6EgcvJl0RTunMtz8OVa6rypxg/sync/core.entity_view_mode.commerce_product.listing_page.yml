@@ -1,0 +1,11 @@
+uuid: 970d15af-d87b-45c0-ab66-602e7377113d
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+id: commerce_product.listing_page
+label: 'Listing Page'
+description: ''
+targetEntityType: commerce_product
+cache: true
