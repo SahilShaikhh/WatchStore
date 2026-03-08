@@ -1,0 +1,7 @@
+product.mobile_menu:
+  path: '/mobile-menu-json'
+  defaults:
+    _controller: '\Drupal\product\Controller\MobileMenuController::getMenu'
+    _title: 'Mobile Menu'
+  requirements:
+    _permission: 'access content'

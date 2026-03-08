@@ -4,6 +4,7 @@ global-styling:
       css/product-custom.css: { weight: 100 }
   js:
     js/product-gallery.js: {}
+    js/mobile-menu.js: {}
   dependencies:
     - core/jquery
     - core/drupal
