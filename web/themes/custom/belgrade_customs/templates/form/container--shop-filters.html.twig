@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * Theme override for containers in shop sidebar.
+ */
+#}
+<div class="shop-filter-group mb-0 border-bottom">
+  {% if element['#title'] %}
+    <div class="shop-filter-header py-3" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="const content = this.nextElementSibling; content.classList.toggle('d-none'); this.querySelector('.toggle-icon').textContent = content.classList.contains('d-none') ? '+' : '−';">
+      <span class="fw-bold text-uppercase" style="font-size: 13px; letter-spacing: 0.5px; color: #111;">{{ element['#title'] }}</span>
+      <span class="toggle-icon" style="font-size: 18px; color: #999; font-family: monospace;">−</span>
+    </div>
+  {% endif %}
+  <div class="shop-filter-content pb-3">
+    {{ children }}
+  </div>
+</div>

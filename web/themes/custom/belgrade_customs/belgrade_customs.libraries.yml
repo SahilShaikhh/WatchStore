@@ -1,7 +1,7 @@
 global-styling:
   css:
     theme:
-      css/product-custom.css: {}
+      css/product-custom.css: { weight: 100 }
   js:
     js/product-gallery.js: {}
   dependencies:

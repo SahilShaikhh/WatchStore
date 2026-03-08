@@ -11,6 +11,167 @@ use Drupal\commerce_product\Entity\ProductVariationInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 
+use Drupal\Core\Link;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function product_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $view = $form_state->get('view');
+  if ($view && in_array($view->id(), ['shop', 'watches', 'brand_specific_watches'])) {
+    // Ensure reset button is visible
+    if (isset($form['actions']['reset'])) {
+      $form['actions']['reset']['#access'] = TRUE;
+
+      // Fix for brand_specific_watches reset button redirecting to /brands/all
+      // Force it to stay on the current brand page (e.g., /brands/19).
+      if ($view->id() == 'brand_specific_watches') {
+        $current_path = \Drupal::request()->getPathInfo();
+        $form['actions']['reset']['#attributes']['onclick'] = "javascript:location.href='$current_path'; return false;";
+      }
+    }
+    
+    foreach ($form as $key => &$element) {
+      if (is_array($element) && isset($element['#type'])) {
+        // If it's a container/details/fieldset, force our high-end template suggestion
+        if (in_array($element['#type'], ['container', 'details', 'fieldset'])) {
+          $element['#theme_wrappers'][] = $element['#type'] . '__shop_filters';
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_breadcrumb().
+ */
+function product_preprocess_breadcrumb(&$variables) {
+  $route_match = \Drupal::routeMatch();
+  $route_name = $route_match->getRouteName();
+  
+  // 1. Fix Brand View Breadcrumbs
+  if ($route_name == 'view.brand_specific_watches.page_1') {
+    if (!empty($variables['breadcrumb'])) {
+      $brand_id = $route_match->getParameter('arg_0');
+      if ($brand_id && is_numeric($brand_id)) {
+        /** @var \Drupal\taxonomy\Entity\Term $term */
+        $term = \Drupal\taxonomy\Entity\Term::load($brand_id);
+        if ($term) {
+          if (isset($variables['breadcrumb'][1])) {
+            $variables['breadcrumb'][1]['text'] = t('Brands');
+          }
+          if (isset($variables['breadcrumb'][2])) {
+            $variables['breadcrumb'][2]['text'] = $term->getName();
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Fix Shop/Watches View Breadcrumbs (Listing Pages)
+  if (strpos($route_name, 'view.shop.page_') === 0 || strpos($route_name, 'view.watches.page_') === 0) {
+    if (!empty($variables['breadcrumb'])) {
+      // Home is index 0. Shop should be index 1.
+      if (isset($variables['breadcrumb'][1])) {
+        $variables['breadcrumb'][1]['text'] = t('Shop');
+        $variables['breadcrumb'][1]['url'] = Url::fromRoute('view.shop.page_1')->toString();
+      }
+
+      // Handle sub-pages: Men, Women, Smartwatches (index 2)
+      if (isset($variables['breadcrumb'][2])) {
+        if ($route_name == 'view.shop.page_2' || $route_name == 'view.watches.page_2') {
+          $variables['breadcrumb'][2]['text'] = t('Men');
+        }
+        elseif ($route_name == 'view.shop.page_3' || $route_name == 'view.watches.page_3') {
+          $variables['breadcrumb'][2]['text'] = t('Women');
+        }
+        elseif ($route_name == 'view.shop.page_4') {
+          $variables['breadcrumb'][2]['text'] = t('Smartwatches');
+        }
+      }
+      
+      // Prune redundant segments on listing pages
+      if (count($variables['breadcrumb']) > 3 && ($route_name == 'view.shop.page_2' || $route_name == 'view.shop.page_3' || $route_name == 'view.shop.page_4' || $route_name == 'view.watches.page_2' || $route_name == 'view.watches.page_3')) {
+        array_splice($variables['breadcrumb'], 3);
+      }
+      elseif (count($variables['breadcrumb']) > 2 && ($route_name == 'view.shop.page_1' || $route_name == 'view.watches.page_1')) {
+        array_splice($variables['breadcrumb'], 2);
+      }
+    }
+  }
+
+  // 3. Fix Product Detail Page (PDP) Breadcrumbs: Home > Shop > [Category] > [Product Name]
+  if ($route_name == 'entity.commerce_product.canonical') {
+    $product = $route_match->getParameter('commerce_product');
+    
+    // Ensure we have a product object even if route match only gives an ID
+    if (is_string($product) || is_numeric($product)) {
+      $product = \Drupal\commerce_product\Entity\Product::load($product);
+    }
+
+    if ($product instanceof ProductInterface) {
+      $new_breadcrumb = [];
+      
+      // Home (with fallback if breadcrumb[0] is missing)
+      $new_breadcrumb[] = !empty($variables['breadcrumb'][0]) ? $variables['breadcrumb'][0] : [
+        'text' => t('Home'),
+        'url' => Url::fromRoute('<front>')->toString(),
+      ];
+      
+      // Shop
+      $new_breadcrumb[] = [
+        'text' => t('Shop'),
+        'url' => Url::fromRoute('view.shop.page_1')->toString(),
+      ];
+
+      // Determine Category
+      $category_link = null;
+      
+      // Check for Smartwatch (tid 11)
+      if ($product->hasField('field_watch_category') && !$product->get('field_watch_category')->isEmpty()) {
+        if ($product->get('field_watch_category')->target_id == 11) {
+          $category_link = [
+            'text' => t('Smartwatches'),
+            'url' => Url::fromRoute('view.shop.page_4')->toString(),
+          ];
+        }
+      }
+
+      // Check for Gender (tid 3 = Male, 4 = Female) if not already set by Smartwatch
+      if (!$category_link && $product->hasField('field_gender') && !$product->get('field_gender')->isEmpty()) {
+        $gender_id = $product->get('field_gender')->target_id;
+        if ($gender_id == 3) {
+          $category_link = [
+            'text' => t('Men'),
+            'url' => Url::fromRoute('view.shop.page_2')->toString(),
+          ];
+        }
+        elseif ($gender_id == 4) {
+          $category_link = [
+            'text' => t('Women'),
+            'url' => Url::fromRoute('view.shop.page_3')->toString(),
+          ];
+        }
+      }
+
+      if ($category_link) {
+        $new_breadcrumb[] = $category_link;
+      }
+
+      // Product Name
+      $new_breadcrumb[] = [
+        'text' => $product->getTitle(),
+      ];
+
+      $variables['breadcrumb'] = $new_breadcrumb;
+      
+      // Force per-path caching so breadcrumbs don't "leak" between products
+      $variables['#cache']['contexts'][] = 'url.path';
+    }
+  }
+}
+
 /**
  * Implements hook_field_widget_single_element_form_alter().
  *
@@ -71,9 +232,24 @@ function product_field_widget_single_element_form_alter(&$element, FormStateInte
  * Implements hook_entity_view_alter().
  *
  * Hides attributes from the variation display if all variations have the same value.
+ * Also hides reference images on listing pages.
  */
 function product_entity_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display) {
   if ($entity instanceof ProductVariationInterface) {
+    // Surgically hide reference images ONLY on Shop and Brand listing routes.
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    $listing_routes = [
+      'view.shop.page_1',
+      'view.shop.page_2',
+      'view.shop.page_3',
+      'view.shop.page_4',
+      'view.brand_specific_watches.page_1',
+    ];
+
+    if (in_array($route_name, $listing_routes) && isset($build['field_reference_images'])) {
+      $build['field_reference_images']['#access'] = FALSE;
+    }
+
     $product = $entity->getProduct();
     if (!$product) {
       return;

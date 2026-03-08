@@ -1,0 +1,90 @@
+{#
+/**
+ * @file
+ * Theme override for main view template - Shop/Product Catalog.
+ *
+ * This override moves filters to a sidebar on desktop and keeps them in an
+ * accordion on mobile.
+ */
+#}
+{% import "@belgrade/macros.twig" as svg %}
+
+{%
+  set classes = [
+  'view',
+  'view-' ~ id|clean_class,
+  dom_id ? 'js-view-dom-id-' ~ dom_id,
+  'mb-5',
+  'shop-page-view'
+]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if title %}
+    <h1 class="page-title mb-4">{{ title }}</h1>
+  {% endif %}
+  {{ title_suffix }}
+
+  {% if header %}
+    <header class="view-header mb-4">
+      {{ header }}
+    </header>
+  {% endif %}
+
+  <div class="shop-layout row gx-lg-5">
+    {# Filters as Sidebar on Desktop, Accordion on Mobile #}
+    {% if exposed %}
+    <aside class="col-lg-3 shop-sidebar-col pe-lg-5">
+      <div class="accordion accordion-flush mb-4 shop-filters-accordion" id="shopFiltersAccordion">
+        <div class="accordion-item border-0">
+          <h2 class="accordion-header d-lg-none">
+            <button class="accordion-button border-bottom collapsed px-0 fw-bold text-uppercase" type="button" data-bs-toggle="collapse" data-bs-target="#accordionFilter" aria-expanded="false" aria-controls="accordionFilter">
+              {{ svg.getIcon('filter-circle-fill', 20, 20, 'me-2') }} {{ "Filters & search"|t }}
+            </button>
+          </h2>
+          <div id="accordionFilter" class="accordion-collapse collapse d-lg-block">
+            <div class="accordion-body fs-sm px-0 pt-lg-0">
+              <h4 class="sidebar-title d-none d-lg-block mb-4 fw-bold text-uppercase" style="font-size: 1rem; letter-spacing: 1px; border-bottom: 2px solid #000; padding-bottom: 10px; margin-top: 0;">{{ "Filters"|t }}</h4>
+              <div class="shop-exposed-form">
+                {{ exposed }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    {% endif %}
+
+    <main class="{% if exposed %}col-lg-9{% else %}col-12{% endif %} shop-main-col">
+      {{ attachment_before }}
+
+      {% if rows -%}
+        <div class="row g-4 shop-products-grid">
+          {{ rows }}
+        </div>
+      {% elseif empty -%}
+        <div class="view-empty">
+          {{ empty }}
+        </div>
+      {% endif %}
+      
+      {% if pager %}
+        <div class="mt-5 shop-pager">
+          {{ pager }}
+        </div>
+      {% endif %}
+
+      {{ attachment_after }}
+      {{ more }}
+    </main>
+  </div>
+
+  {% if footer %}
+    <footer class="view-footer mt-5">
+      {{ footer }}
+    </footer>
+  {% endif %}
+
+  {{ feed_icons }}
+</div>

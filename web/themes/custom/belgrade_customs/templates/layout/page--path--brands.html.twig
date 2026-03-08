@@ -1,0 +1,56 @@
+{#
+/**
+ * @file
+ * Theme override for the Brands List page (brands_list view).
+ * 
+ * This template forces a FULL WIDTH layout for the /brands page,
+ * ensuring NO sidebar region is shown.
+ */
+#}
+
+<div{{ attributes }}>
+  {% block header %}
+    {% if page.header %}
+      <header role="banner">
+        {{ page.header }}
+      </header>
+    {% endif %}
+  {% endblock %}
+
+  {% block navigation %}
+    {% if page.navigation %}
+      <nav role="navigation" aria-label="{{ 'Main navigation'|t }}">
+        {{ page.navigation }}
+      </nav>
+    {% endif %}
+  {% endblock %}
+
+  {% block messages %}
+    {% if page_top %}
+      {{ page_top }}
+    {% endif %}
+  {% endblock %}
+
+  {% block main %}
+    <main id="main-content" role="main">
+      <div class="main-container container">
+        <div class="row gx-lg-5 mt-4">
+          
+          {# Full Width Content - No Sidebar #}
+          <div class="col-12 content-region">
+            {{ page.content }}
+          </div>
+
+        </div>
+      </div>
+    </main>
+  {% endblock %}
+
+  {% block footer %}
+    {% if page.footer %}
+      <footer role="contentinfo">
+        {{ page.footer }}
+      </footer>
+    {% endif %}
+  {% endblock %}
+</div>

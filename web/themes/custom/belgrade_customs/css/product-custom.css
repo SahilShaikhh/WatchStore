@@ -124,62 +124,193 @@
   border-color: #000 !important;
 }
 
-/* 3. SHOP VIEW / SIDEBAR FILTERS */
-
-.sidebar-first-region {
-  padding-right: 2rem;
+/* 3. SHOP VIEW / SIDEBAR FILTERS (Cleaned up) */
+.shop-page-view .shop-sidebar-col {
+  border-right: 1px solid var(--border-color);
+  padding-right: 30px;
 }
 
-/* Layered Nav / Filter Block Styling */
-#block-belgrade-customs-exposedformshoppage-1 {
-  background: #fff;
-  border: 1px solid #eee;
-  padding: 20px;
-  margin-bottom: 30px;
+.shop-page-view .shop-main-col {
+  padding-left: 15px;
 }
 
-#block-belgrade-customs-exposedformshoppage-1 h2 {
-  font-size: 18px;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  border-bottom: 2px solid #000;
-  padding-bottom: 10px;
+@media (min-width: 992px) {
+  .shop-page-view .shop-sidebar-col {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    z-index: 10;
+  }
 }
 
-#views-exposed-form-shop-page-1 .form-item {
-  margin-bottom: 20px;
+@media (max-width: 991px) {
+  .shop-page-view .shop-sidebar-col {
+    border-right: none;
+    padding-right: 0;
+    margin-bottom: 2rem;
+  }
+  
+  .shop-page-view .accordion-button:not(.collapsed) {
+    background-color: transparent;
+    color: var(--primary-color);
+    box-shadow: none;
+  }
 }
 
-#views-exposed-form-shop-page-1 label {
-  font-weight: 700;
+/* Shop Exposed Form (Filters) Styling - High-End Aesthetic */
+.shop-page-view .shop-exposed-form {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+/* Individual Filter Groups */
+.shop-page-view .shop-exposed-form .form-item {
+  margin-bottom: 0;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 15px 0;
+}
+
+.shop-page-view .shop-exposed-form .form-item:last-child {
+  border-bottom: none;
+}
+
+/* Label styling to look like accordion headers */
+.shop-page-view .shop-exposed-form label {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
   font-size: 13px;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
   display: block;
+  margin-bottom: 12px;
+  color: #111;
+  position: relative;
+  cursor: default;
+}
+
+/* Form inputs styling */
+.shop-page-view .shop-exposed-form .form-control,
+.shop-page-view .shop-exposed-form .form-select {
+  border-radius: 0;
+  border: 1px solid #e5e5e5;
+  padding: 12px 15px;
+  height: auto;
+  font-size: 14px;
+  background-color: #fff;
+  transition: border-color 0.3s;
+  box-shadow: none !important;
+}
+
+.shop-page-view .shop-exposed-form .form-control:focus,
+.shop-page-view .shop-exposed-form .form-select:focus {
+  border-color: #000;
+}
+
+/* Checkboxes / Radios in sidebar */
+.shop-page-view .shop-exposed-form .form-check {
+  padding-left: 25px;
   margin-bottom: 8px;
 }
 
-#views-exposed-form-shop-page-1 .form-control,
-#views-exposed-form-shop-page-1 .form-select {
+.shop-page-view .shop-exposed-form .form-check-input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
   border-radius: 0;
-  border: 1px solid #ddd;
-  padding: 10px;
-  height: auto;
+  border-color: #ccc;
+  cursor: pointer;
 }
 
-#views-exposed-form-shop-page-1 .form-actions {
-  margin-top: 20px;
+.shop-page-view .shop-exposed-form .form-check-input:checked {
+  background-color: #000;
+  border-color: #000;
 }
 
-#views-exposed-form-shop-page-1 input[type="submit"] {
-  width: 100%;
+.shop-page-view .shop-exposed-form .form-check-label {
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+
+/* Action Buttons - Original Large High-End Sizing */
+.shop-page-view .shop-exposed-form .form-actions {
+  margin-top: 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.shop-page-view .shop-exposed-form input[type="submit"] {
+  flex: 1;
   background: #000;
   color: #fff;
-  border: none;
-  padding: 12px;
+  border: 1px solid #000;
+  padding: 14px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+  border-radius: 0;
+}
+
+.shop-page-view .shop-exposed-form input[type="submit"]:hover {
+  background: #333;
+  border-color: #333;
+}
+
+/* Specific styling for Reset button */
+.shop-page-view .shop-exposed-form input[id*="edit-reset"] {
+  background: #fff !important;
+  color: #000 !important;
+  border: 1px solid #000 !important;
+}
+
+.shop-page-view .shop-exposed-form input[id*="edit-reset"]:hover {
+  background: #f5f5f5 !important;
+}
+
+/* Shop Filter Group Accordion Styling */
+.shop-filter-group {
+  border-bottom: 1px solid #eee;
+}
+
+.shop-filter-header {
+  transition: all 0.2s ease;
+}
+
+.shop-filter-header:hover {
+  background-color: #fafafa;
+}
+
+.shop-filter-header span.fw-bold {
+  color: #111;
+  font-weight: 700 !important;
+}
+
+.shop-filter-content {
+  padding-left: 5px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Adjusting the sidebar container itself */
+.shop-page-view .shop-sidebar-col {
+  border-right: 1px solid #eee;
+  padding-right: 40px;
+  padding-bottom: 50px;
+}
+
+.shop-page-view .sidebar-title {
+  margin-bottom: 30px !important;
+  font-size: 1.1rem !important;
+  border-bottom: 1px solid #000 !important;
+  padding-bottom: 15px !important;
 }
 
 /* 4. MOBILE RESPONSIVENESS - DEEP FIXES */
@@ -191,38 +322,10 @@
 }
 
 @media (max-width: 1199px) {
-  /* Force vertical stacking */
+  /* Force vertical stacking for mobile but keep it scoped where possible */
   #main-content .row {
-    display: flex !important;
-    flex-direction: column !important;
     width: 100% !important;
     margin: 0 !important;
-  }
-
-  .sidebar-first-region,
-  .content-region,
-  .sidebar-second-region {
-    width: 100% !important;
-    max-width: 100% !important;
-    flex: 0 0 100% !important;
-    padding: 0 15px !important;
-    display: block !important;
-  }
-
-  /* Keep sidebar on top for mobile shop view */
-  .sidebar-first-region {
-    order: 1;
-    margin-bottom: 30px;
-    padding-right: 15px;
-  }
-  
-  .content-region {
-    order: 2;
-  }
-
-  .product-details {
-    padding-left: 0 !important;
-    margin-top: 30px;
   }
 }
 
@@ -249,9 +352,14 @@
   }
 }
 
-/* Prevent horizontal scroll entirely */
-html, body {
+/* Prevent horizontal scroll safely without breaking Drupal Admin Toolbar */
+body {
   overflow-x: hidden;
   position: relative;
   width: 100%;
+}
+
+/* Allow html to scroll naturally for admin toolbar compatibility */
+html {
+  overflow-x: initial;
 }

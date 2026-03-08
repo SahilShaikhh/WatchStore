@@ -1,0 +1,64 @@
+{#
+/**
+ * @file
+ * Theme override for main view template - Shop/Product Catalog.
+ * Simplified to let the page layout handle the sidebar grid.
+ */
+#}
+{%
+  set classes = [
+  'view',
+  'view-' ~ id|clean_class,
+  dom_id ? 'js-view-dom-id-' ~ dom_id,
+  'shop-page-view'
+]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if title %}
+    <h1 class="page-title mb-4">{{ title }}</h1>
+  {% endif %}
+  {{ title_suffix }}
+
+  {% if header %}
+    <div class="view-header mb-4">
+      {{ header }}
+    </div>
+  {% endif %}
+
+  {% if exposed %}
+    <div class="view-filters mb-4">
+      {{ exposed }}
+    </div>
+  {% endif %}
+
+  {{ attachment_before }}
+
+  {% if rows -%}
+    <div class="row g-4 shop-products-grid">
+      {{ rows }}
+    </div>
+  {% elseif empty -%}
+    <div class="view-empty">
+      {{ empty }}
+    </div>
+  {% endif %}
+  
+  {% if pager %}
+    <div class="mt-5 shop-pager">
+      {{ pager }}
+    </div>
+  {% endif %}
+
+  {{ attachment_after }}
+  {{ more }}
+
+  {% if footer %}
+    <footer class="view-footer mt-5">
+      {{ footer }}
+    </footer>
+  {% endif %}
+
+  {{ feed_icons }}
+</div>

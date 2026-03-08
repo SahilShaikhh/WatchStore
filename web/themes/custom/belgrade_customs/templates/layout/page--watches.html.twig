@@ -1,0 +1,127 @@
+{#
+/**
+ * @file
+ * Theme override for the Shop page.
+ * 
+ * This template forces a sidebar layout ONLY for the shop page,
+ * placing sidebar_first (which contains the filters) on the left.
+ */
+#}
+
+<div{{ attributes }}>
+  {% block skip_link %}
+    <a href="#main-content" class="visually-hidden-focusable">
+      {{ 'Skip to main content'|t }}
+    </a>
+  {% endblock %}
+
+  {% block top_bar %}
+    {% if page.top_bar %}
+      {{ page.top_bar }}
+    {% endif %}
+  {% endblock %}
+
+  {% block header %}
+    {% if page.header %}
+      <header role="banner">
+        {{ page.header }}
+      </header>
+    {% endif %}
+  {% endblock %}
+
+  {% block navigation %}
+    {% if page.navigation %}
+      <nav role="navigation" aria-label="{{ 'Main navigation'|t }}">
+        {{ page.navigation }}
+      </nav>
+    {% endif %}
+  {% endblock %}
+
+  {% block highlighted %}
+    {% if page.highlighted %}
+      {{ page.highlighted }}
+    {% endif %}
+  {% endblock %}
+
+  {% block help %}
+    {% if page.help %}
+      {{ page.help }}
+    {% endif %}
+  {% endblock %}
+
+  {% block messages %}
+    {% if page_top %}
+      {{ page_top }}
+    {% endif %}
+  {% endblock %}
+
+  {% block tabs %}
+    {% if primary_local_tasks %}
+      {{ primary_local_tasks }}
+    {% endif %}
+
+    {% if secondary_local_tasks %}
+      {{ secondary_local_tasks }}
+    {% endif %}
+  {% endblock %}
+
+  {% block action_links %}
+    {% if action_links %}
+      {{ action_links }}
+    {% endif %}
+  {% endblock %}
+
+  {% block main %}
+    <main id="main-content" role="main">
+      <div class="main-container container shop-page-view">
+        <div class="row gx-lg-5 mt-4">
+          
+          {# Sidebar on Left for Desktop #}
+          <aside class="col-lg-3 sidebar-first-region order-lg-first shop-sidebar-col pe-lg-5">
+            {% if page.sidebar_first %}
+              <div class="accordion accordion-flush mb-4 shop-filters-accordion" id="shopFiltersAccordion">
+                <div class="accordion-item border-0">
+                  <h2 class="accordion-header d-lg-none">
+                    <button class="accordion-button border-bottom collapsed px-0 fw-bold text-uppercase" type="button" data-bs-toggle="collapse" data-bs-target="#accordionFilter" aria-expanded="false" aria-controls="accordionFilter">
+                      <i class="bi bi-filter-circle-fill me-2"></i> {{ "Filters & search"|t }}
+                    </button>
+                  </h2>
+                  <div id="accordionFilter" class="accordion-collapse collapse d-lg-block">
+                    <div class="accordion-body fs-sm px-0 pt-lg-0">
+                      <h4 class="sidebar-title d-none d-lg-block mb-4 fw-bold text-uppercase" style="font-size: 1rem; letter-spacing: 1px; border-bottom: 2px solid #000; padding-bottom: 10px; margin-top: 0;">{{ "Filters"|t }}</h4>
+                      {{ page.sidebar_first }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% else %}
+              <div class="alert alert-info d-none d-lg-block">
+                {{ 'Please place the "Exposed form" block in the "Primary" sidebar region.'|t }}
+              </div>
+            {% endif %}
+          </aside>
+
+          {# Main Content (Product Grid) on Right for Desktop #}
+          <div class="col-lg-9 content-region order-lg-last shop-main-col">
+            {{ page.content }}
+          </div>
+
+        </div>
+      </div>
+    </main>
+  {% endblock %}
+
+  {% block footer %}
+    {% if page.footer %}
+      <footer role="contentinfo">
+        {{ page.footer }}
+      </footer>
+    {% endif %}
+  {% endblock %}
+
+  {% block page_bottom %}
+    {% if page_bottom %}
+      {{ page_bottom }}
+    {% endif %}
+  {% endblock %}
+</div>
