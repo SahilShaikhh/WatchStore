@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Custom Order module.
+ */
+
+/**
+ * Implements hook_mail().
+ */
+function order_mail($key, &$message, $params) {
+  $options = [
+    'langcode' => $message['langcode'],
+  ];
+
+  switch ($key) {
+    case 'order_receipt':
+      $message['from'] = \Drupal::config('system.site')->get('mail');
+      $message['subject'] = t('Order Confirmation: #@number', ['@number' => $params['order']->getOrderNumber()], $options);
+      
+      $body = t("Thank you for your order! Your order #@number has been received.", ['@number' => $params['order']->getOrderNumber()], $options);
+      $message['body'][] = $body;
+      
+      // Optionally attach more details here.
+      break;
+  }
+}

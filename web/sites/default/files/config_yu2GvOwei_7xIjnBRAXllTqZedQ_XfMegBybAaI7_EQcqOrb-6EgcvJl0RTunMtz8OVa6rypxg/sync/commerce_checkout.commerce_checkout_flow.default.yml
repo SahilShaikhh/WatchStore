@@ -41,3 +41,12 @@ configuration:
       step: _sidebar
       weight: 5
       view: commerce_checkout_order_summary
+    payment_information:
+      step: order_information
+      weight: 5
+    payment_process:
+      step: payment
+      weight: 1
+    upi_payment_information:
+      step: review
+      weight: 10

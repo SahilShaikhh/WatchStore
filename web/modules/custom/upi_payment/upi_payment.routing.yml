@@ -1,0 +1,16 @@
+upi_payment.verify:
+  path: '/upi/verify/{commerce_order}'
+  defaults:
+    _controller: '\Drupal\upi_payment\Controller\UpiVerifyController::verify'
+    _title: 'Verify UPI Payment'
+  requirements:
+    _permission: 'access content'
+    commerce_order: \d+
+
+upi_payment.settings:
+  path: '/admin/commerce/config/upi-payment'
+  defaults:
+    _form: '\Drupal\upi_payment\Form\UpiPaymentConfigForm'
+    _title: 'UPI Payment Settings'
+  requirements:
+    _permission: 'administer commerce_payment_gateway'

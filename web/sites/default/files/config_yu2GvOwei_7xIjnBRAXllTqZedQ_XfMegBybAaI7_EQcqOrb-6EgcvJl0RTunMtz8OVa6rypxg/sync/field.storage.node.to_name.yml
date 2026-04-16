@@ -1,0 +1,23 @@
+uuid: 3e4b61c9-88d9-4241-ac3a-e07722e53c25
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: zvSOSB-pAtxBp2YE3eiOl0L1E2cccse552Y8k8YZxpM
+id: node.to_name
+field_name: to_name
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  is_ascii: false
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,21 @@
+uuid: b30066d3-7287-4b58-882d-5978d9d53cc7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.from_name
+    - node.type.mail_box_content
+_core:
+  default_config_hash: '-sgnJ1CGFlfXOKUwW9y3dkX0W5z-q2pAgBa-V95w0wk'
+id: node.mail_box_content.from_name
+field_name: from_name
+entity_type: node
+bundle: mail_box_content
+label: 'From Name'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,14 @@
+uuid: daf4f630-1308-4468-b50e-9038909c3304
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.mail_account_owner
+  module:
+    - user
+id: user_remove_role_action.mail_account_owner
+label: 'Remove the Mail Account Owner role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: mail_account_owner

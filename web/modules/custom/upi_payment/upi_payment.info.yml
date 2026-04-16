@@ -1,0 +1,8 @@
+name: 'UPI Payment Gateway'
+type: module
+description: 'Provides a custom UPI payment gateway with dynamic QR code generation and IMAP verification, plus a COD gateway.'
+package: Custom
+core_version_requirement: ^9 || ^10
+dependencies:
+  - commerce:commerce_payment
+  - commerce:commerce_checkout

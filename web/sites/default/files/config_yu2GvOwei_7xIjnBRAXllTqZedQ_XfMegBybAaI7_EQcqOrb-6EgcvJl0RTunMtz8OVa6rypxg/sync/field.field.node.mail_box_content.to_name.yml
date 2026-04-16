@@ -1,0 +1,21 @@
+uuid: 31f5a4d3-b53c-410a-8deb-ff639065a6c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.to_name
+    - node.type.mail_box_content
+_core:
+  default_config_hash: HI2ymmfMBLH5dV3jEEHWzFCiqHcAVYW2IjSy3JRvZYI
+id: node.mail_box_content.to_name
+field_name: to_name
+entity_type: node
+bundle: mail_box_content
+label: 'To Name'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

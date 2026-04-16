@@ -1,0 +1,7 @@
+polling:
+  version: 1.0
+  js:
+    js/polling.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupalSettings

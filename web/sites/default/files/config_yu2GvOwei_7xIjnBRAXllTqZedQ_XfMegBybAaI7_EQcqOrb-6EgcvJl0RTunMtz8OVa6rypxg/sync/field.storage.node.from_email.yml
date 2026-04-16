@@ -1,0 +1,23 @@
+uuid: e9a0def9-2fde-4df7-b1d1-cf221724b162
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 9UMfWUBKGbrD3MJHXVLzwNYurDa38Cylq9-eE5TKcsU
+id: node.from_email
+field_name: from_email
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  is_ascii: false
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

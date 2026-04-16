@@ -1,0 +1,21 @@
+uuid: e4dd0c74-1a4f-4d7b-b140-f417ff29e8b3
+langcode: en
+status: true
+dependencies:
+  module:
+    - upi_payment
+id: cash_on_delivery
+label: 'Cash on Delivery'
+weight: null
+plugin: cash_on_delivery
+configuration:
+  display_label: 'Cash on Delivery'
+  mode: n/a
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  instructions:
+    value: ''
+    format: plain_text
+conditions: {  }
+conditionOperator: AND

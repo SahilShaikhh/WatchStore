@@ -1,0 +1,21 @@
+uuid: c9080e7f-a3f5-450d-bef8-c6fa1a77ed53
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.to_email
+    - node.type.mail_box_content
+_core:
+  default_config_hash: m8U0RJiM3NkwUZISR6CxqXZDGYgtL-_4gClGi1gykM0
+id: node.mail_box_content.to_email
+field_name: to_email
+entity_type: node
+bundle: mail_box_content
+label: 'To Email'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

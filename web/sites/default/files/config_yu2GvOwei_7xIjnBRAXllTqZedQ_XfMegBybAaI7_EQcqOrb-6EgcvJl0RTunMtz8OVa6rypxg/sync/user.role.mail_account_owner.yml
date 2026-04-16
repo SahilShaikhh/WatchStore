@@ -1,0 +1,16 @@
+uuid: 825c1fdb-7687-472e-a3e7-a1a6cc961641
+langcode: en
+status: true
+dependencies:
+  module:
+    - mail_box_management
+    - system
+_core:
+  default_config_hash: zxoEYn4omI8HEoLOE3fBqUX-MTTskgVduNVbyMVS10A
+id: mail_account_owner
+label: 'Mail Account Owner'
+weight: 5
+is_admin: null
+permissions:
+  - 'access mail_box_management'
+  - 'administer themes'

@@ -1,0 +1,14 @@
+uuid: e9f94d34-303f-4a5b-bc26-8442215b7687
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.mail_account_owner
+  module:
+    - user
+id: user_add_role_action.mail_account_owner
+label: 'Add the Mail Account Owner role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: mail_account_owner

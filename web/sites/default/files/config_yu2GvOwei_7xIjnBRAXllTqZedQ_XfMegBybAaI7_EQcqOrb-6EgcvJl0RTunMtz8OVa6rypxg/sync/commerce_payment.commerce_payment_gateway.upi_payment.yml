@@ -1,0 +1,23 @@
+uuid: 50947fcc-b6d6-49d1-aa86-cb6cbf5e3520
+langcode: en
+status: true
+dependencies:
+  module:
+    - upi_payment
+id: upi_payment
+label: 'Upi Payment'
+weight: null
+plugin: custom_upi
+configuration:
+  display_label: 'Pay with UPI (GPay, PhonePe, Paytm)'
+  mode: n/a
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  upi_id: sahilchampp-1@okicici
+  payee_name: 'Shaikh Mohammed Sahil Hasan'
+  instructions:
+    value: ''
+    format: plain_text
+conditions: {  }
+conditionOperator: AND

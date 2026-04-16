@@ -9,6 +9,7 @@ dependencies:
     - commerce_checkout
     - commerce_product
     - contact
+    - devel
     - filter
     - search
     - system
@@ -22,7 +23,9 @@ permissions:
   - 'access checkout'
   - 'access comments'
   - 'access content'
+  - 'access devel information'
   - 'access site-wide contact form'
   - 'search content'
+  - 'switch users'
   - 'use text format restricted_html'
   - 'view commerce_product'

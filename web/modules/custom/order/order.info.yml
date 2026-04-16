@@ -1,0 +1,8 @@
+name: 'Custom Order'
+type: module
+description: 'Provides custom order functionality, such as sending emails via SMTP on order completion.'
+package: Custom
+core_version_requirement: ^9 || ^10
+dependencies:
+  - commerce:commerce_order
+  - smtp:smtp

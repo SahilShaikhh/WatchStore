@@ -1,0 +1,6 @@
+services:
+  order.order_complete_subscriber:
+    class: Drupal\order\EventSubscriber\OrderCompleteSubscriber
+    arguments: ['@plugin.manager.mail', '@logger.factory']
+    tags:
+      - { name: event_subscriber }

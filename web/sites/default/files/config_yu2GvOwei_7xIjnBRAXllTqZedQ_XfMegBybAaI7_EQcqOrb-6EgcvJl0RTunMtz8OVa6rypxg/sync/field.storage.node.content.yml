@@ -1,0 +1,21 @@
+uuid: cd08a656-fed6-4a62-8eab-fee1cee41035
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+_core:
+  default_config_hash: ntYd9yxbrG6lX9E50Sb8YrPuBshF_l0TwiGdupmqGYA
+id: node.content
+field_name: content
+entity_type: node
+type: text_with_summary
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,13 @@
+uuid: 42cf494c-c801-4e57-b726-d0b33d07ad55
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1e1NDcoTvHx4WYxdEwg-1UtCxUjxdfS-PF6zzS8xC3Q
+name: 'Mail Box Content'
+type: mail_box_content
+description: 'Content type for mail box management.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: true
