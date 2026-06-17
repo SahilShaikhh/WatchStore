@@ -1,0 +1,70 @@
+/* Desktop View (QR Code Visible, Deep Links Hidden) */
+.upi-mobile-links {
+  display: none;
+}
+
+.upi-desktop-qr {
+  display: block;
+}
+
+/* Mobile View (QR Code Hidden, Deep Links Visible) */
+@media screen and (max-width: 768px) {
+  .upi-desktop-qr {
+    display: none !important;
+  }
+  
+  .upi-mobile-links {
+    display: flex !important;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+  }
+
+  .upi-app-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    color: #fff;
+    border: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .upi-app-button:active {
+    transform: scale(0.98);
+  }
+
+  .upi-app-button:hover {
+    opacity: 0.9;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .upi-btn-gpay {
+    background-color: #ffffff;
+    color: #3c4043;
+    border: 1px solid #dadce0;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  }
+  .upi-btn-gpay:hover {
+    color: #3c4043;
+  }
+
+  .upi-btn-phonepe {
+    background-color: #5f259f;
+  }
+
+  .upi-btn-paytm {
+    background-color: #00baf2;
+  }
+
+  .upi-app-icon {
+    height: 24px;
+    width: auto;
+  }
+}

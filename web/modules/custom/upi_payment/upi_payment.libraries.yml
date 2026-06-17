@@ -5,3 +5,9 @@ polling:
   dependencies:
     - core/jquery
     - core/drupalSettings
+
+mobile_styling:
+  version: 1.0
+  css:
+    theme:
+      css/mobile_upi.css: {}

@@ -32,7 +32,18 @@ class UpiVerifyController extends ControllerBase {
       return new JsonResponse(['status' => 'error', 'message' => 'No order total.']);
     }
 
-    $expected_amount_float = (float) $total->getNumber();
+    // Load custom UPI settings
+    $upi_config = $this->config('upi_payment.settings');
+    $bank_email = $upi_config->get('bank_email') ?: 'alerts@hdfcbank.bank.in';
+    $payment_keyword = $upi_config->get('payment_keyword') ?: 'Rs.';
+
+    $gateway = $commerce_order->get('payment_gateway')->entity;
+    if ($gateway && ($gateway->getPluginId() === 'manual' || $gateway->getPluginId() === 'cash_on_delivery')) {
+      // For Cash on Delivery, we only verify the advance deposit amount!
+      $expected_amount_float = (float) ($upi_config->get('cod_advance_amount') ?: 200);
+    } else {
+      $expected_amount_float = (float) $total->getNumber();
+    }
     
     // Drupal Commerce often returns 6 decimal places (e.g. 1.000000). 
     // Bank emails usually use 2 decimals (1.00) or 0 decimals (1)
@@ -56,11 +67,6 @@ class UpiVerifyController extends ControllerBase {
       \Drupal::logger('upi_payment')->error('IMAP Error: Credentials are empty.');
       return new JsonResponse(['status' => 'error', 'message' => 'SMTP/IMAP credentials not configured. Please add them at /admin/config/system/smtp.']);
     }
-
-    // Load custom UPI settings
-    $upi_config = $this->config('upi_payment.settings');
-    $bank_email = $upi_config->get('bank_email') ?: 'alerts@hdfcbank.bank.in';
-    $payment_keyword = $upi_config->get('payment_keyword') ?: 'Rs.';
 
     try {
       $hostname = '{imap.gmail.com:993/imap/ssl}INBOX';

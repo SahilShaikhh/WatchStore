@@ -1,0 +1,78 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for upi_payment module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter().
+ */
+function upi_payment_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Target all multi-step checkout flows.
+  if (strpos($form_id, 'commerce_checkout_flow_') === 0) {
+    if (isset($form['payment_information'])) {
+
+      // Determine the exact entity ID of the Cash on Delivery gateway
+      $gateways = \Drupal::entityTypeManager()->getStorage('commerce_payment_gateway')->loadMultiple();
+      $cod_gateway_id = 'cash_on_delivery'; // Fallback
+      foreach ($gateways as $id => $gateway) {
+        if ($gateway->getPluginId() === 'cash_on_delivery' || $gateway->getPluginId() === 'manual') {
+          $cod_gateway_id = $id;
+          break;
+        }
+      }
+
+      $upi_config = \Drupal::config('upi_payment.settings');
+      $amount_val = $upi_config->get('cod_advance_amount') ?: 200;
+      $amount = number_format((float) $amount_val, 2, '.', '');
+      
+      // Inject the dynamic agreement checkbox gracefully inside the payment_information pane.
+      $form['payment_information']['cod_agreement'] = [
+        '#type' => 'checkbox',
+        '#title' => t('I agree to securely pay a <strong>₹@amount</strong> advance safety deposit via UPI on the next page to confirm this Cash on Delivery order.', ['@amount' => $amount]),
+        '#weight' => 99,
+        // Drupal's javascript #states engine will aggressively hide this checkbox 
+        // completely from the DOM if the user has selected UPI or Credit Card.
+        '#states' => [
+          'visible' => [
+            ':input[name="payment_information[payment_method]"]' => ['value' => $cod_gateway_id],
+          ],
+        ],
+      ];
+
+      // Attach our robust PHP backend validator to prevent bypasses.
+      $form['#validate'][] = 'upi_payment_checkout_form_validate';
+    }
+  }
+}
+
+/**
+ * Custom validation handler to securely enforce the COD Advance Agreement.
+ */
+function upi_payment_checkout_form_validate(&$form, FormStateInterface $form_state) {
+  $payment_information = $form_state->getValue('payment_information');
+
+  if (!empty($payment_information) && isset($payment_information['payment_method'])) {
+    
+    // Find the COD gateway ID again
+    $gateways = \Drupal::entityTypeManager()->getStorage('commerce_payment_gateway')->loadMultiple();
+    $cod_gateway_id = 'cash_on_delivery';
+    foreach ($gateways as $id => $gateway) {
+      if ($gateway->getPluginId() === 'cash_on_delivery' || $gateway->getPluginId() === 'manual') {
+        $cod_gateway_id = $id;
+        break;
+      }
+    }
+
+    // Mathematical condition: IF the active selection is COD, AND the checkbox was left totally empty:
+    if ($payment_information['payment_method'] === $cod_gateway_id && empty($payment_information['cod_agreement'])) {
+      // Throw a blazing red structural checkout error demanding interaction!
+      $form_state->setErrorByName('payment_information][cod_agreement', t('Please check the box to agree to the partial Advance Deposit terms in order to proceed with Cash on Delivery.'));
+    }
+    // IF the active selection is NOT COD (e.g. they chose UPI outright), this function peacefully exits 
+    // without triggering any validation, exactly as the user requested!
+  }
+}

@@ -56,6 +56,15 @@ class UpiPaymentConfigForm extends ConfigFormBase {
       '#required' => TRUE,
     ];
 
+    $form['cod_advance_amount'] = [
+      '#type' => 'number',
+      '#step' => '0.01',
+      '#title' => $this->t('COD Advance Payment Amount (₹)'),
+      '#description' => $this->t('If the customer selects Cash on Delivery, this is the exact partial amount they must pay via the UPI QR Code/Deep Link to verify their intent and successfully place the order.'),
+      '#default_value' => $config->get('cod_advance_amount') ?: 200,
+      '#required' => TRUE,
+    ];
+
     return parent::buildForm($form, $form_state);
   }
 
@@ -67,6 +76,7 @@ class UpiPaymentConfigForm extends ConfigFormBase {
       ->set('bank_name', $form_state->getValue('bank_name'))
       ->set('bank_email', $form_state->getValue('bank_email'))
       ->set('payment_keyword', $form_state->getValue('payment_keyword'))
+      ->set('cod_advance_amount', $form_state->getValue('cod_advance_amount'))
       ->save();
 
     parent::submitForm($form, $form_state);

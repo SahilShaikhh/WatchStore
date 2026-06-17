@@ -1,6 +1,6 @@
 upi_payment.settings_menu:
   title: 'UPI Payment Settings'
   description: 'Configure bank email and parsing patterns for UPI verification.'
-  parent: commerce.admin_config
+  parent: system.admin_config_system
   route_name: upi_payment.settings
   weight: 99

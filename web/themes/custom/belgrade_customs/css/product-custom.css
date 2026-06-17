@@ -467,3 +467,15 @@ font-weight:600;
 text-decoration:none;
 color:#111;
 }
+
+/* --- Safe Fix to elevate Checkout Submit Buttons above the Fixed Mobile Menu --- */
+@media (max-width: 991.98px) {
+  form#commerce-checkout-flow-multistep-default {
+    padding-bottom: 80px !important;
+  }
+  form#commerce-checkout-flow-multistep-default .form-actions {
+    margin-bottom: 80px !important;
+    position: relative;
+    z-index: 100;
+  }
+}
